@@ -8,8 +8,9 @@ Made by [Vertex Algorithms](https://vertexalgorithms.com/), a team in Pune, Indi
 
 - Records your equity at the start of each trading day, at a reset hour you choose, in broker server time.
 - Checks equity, including floating profit and loss, on every tick and every few seconds.
-- Stops new trades when the day's loss or the total drawdown reaches your limit. If you choose, it also closes the positions it guards.
-- Saves its state, so restarting the terminal or the chart does not reset the day.
+- Stops new trades when the day's loss or the total drawdown reaches your limit. If you choose, it also closes the positions it guards, and keeps retrying every few seconds if a close fails (market closed, Algo Trading off, broker rejection).
+- Saves its state, including why trading stopped, so restarting the terminal or the chart does not reset the day.
+- It does not delete pending orders. If your EA uses them, delete them when `TradingAllowed()` returns false.
 
 ## What it does not do
 
